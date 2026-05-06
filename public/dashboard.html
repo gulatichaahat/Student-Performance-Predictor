@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script>
+    if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "/";
+    }
+    </script>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Cold Storage Dashboard</h1>
+<div id="alertBox" style="
+background:#ffe6e6;
+color:#b30000;
+padding:10px;
+margin-bottom:15px;
+font-weight:bold;
+display:none;
+border-radius:5px;">
+</div>
+
+<a href="add-product.html">
+    <button class="add-btn">Add Product</button>
+</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Temperature (°C)</th>
+            <th>Humidity (%)</th>
+            <th>Days Stored</th>
+            <th>AI Spoilage Risk</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="productTable">
+    </tbody>
+</table>
+<h2>AI Risk Analytics</h2>
+<div style="width: 400px; margin: auto;">
+    <canvas id="riskChart"></canvas>
+</div>            
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js?v=2"></script>
+<script>
+loadProducts();
+</script>
+</body>
+</html>
